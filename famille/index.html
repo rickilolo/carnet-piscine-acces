@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#073b42">
+  <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src data:; form-action 'none'; base-uri 'none'"><title>Accès famille · Carnet de piscine</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="carnet.js" defer></script>
+</head>
+<body>
+  <main class="access-wrap">
+    <section class="access-card">
+      <span class="water-mark" aria-hidden="true">≈</span>
+      <h1>Carnet de piscine</h1>
+      <p id="access-intro">Ouvre le lien d’invitation transmis par ta famille pour accéder au carnet.</p>
+      <form id="access-form" hidden>
+        <label for="password">Mot de passe familial</label>
+        <input id="password" type="password" name="password" maxlength="160" autocomplete="current-password" required>
+        <p class="form-error" id="access-error" role="alert"></p>
+        <button class="primary" type="submit">Ouvrir le carnet</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
