@@ -1,7 +1,5 @@
-const invitation = window.location.hash.slice(1);
-if (/^[a-f0-9]{48}$/.test(invitation)) {
-  const button = document.querySelector('#carnet');
-  const destination = new URL('/acces', button.href);
-  destination.hash = invitation;
-  button.href = destination.href;
-}
+const link=document.getElementById('carnet');
+const url=new URL('./famille/',location.href);
+if(/^#[a-f0-9]{48}$/.test(location.hash))url.hash=location.hash;
+link.href=url.href;
+if(url.hash)location.replace(url.href);
