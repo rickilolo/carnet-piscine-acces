@@ -36,7 +36,7 @@ function navigate(guide){
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{
  e.preventDefault();const h=a.hash;
  if(h==='#guide'){history.pushState({guide:true},'',location.href);navigate(true)}
- else if(['#journal','#ajouter'].includes(h)){navigate(false);if(h==='#ajouter')openEditor(null,'journal')}
+ else if(['#journal','#ajouter'].includes(h)){navigate(false);if(h==='#ajouter')goDaily()}
  else document.querySelector(h)?.scrollIntoView();
 });
 onpopstate=e=>navigate(!!e.state?.guide);
@@ -61,7 +61,7 @@ function share(id){
  if(confirm('GitHub affichera publiquement ton pseudo, la date et la fiche chiffrée. Ne modifie rien et confirme avec « Create ». Puis reviens ici et actualise.')) window.open(url,'_blank','noopener,noreferrer');
 }
 async function sync(){
- if(busy)return;
+ if(busy||pending||failed)return;
  busy=true;$('#refresh').disabled=true;$('#state').textContent='Vérification des partages…';
  try{
  const found={},seen=new Set();
@@ -83,7 +83,7 @@ async function sync(){
  shared=found;online=true;
  const next={...drafts};
  for(const [id,t] of Object.entries(next))if(seen.has(t))delete next[id];
- if(Object.keys(next).length!==Object.keys(drafts).length)persist(next);
+ if(!pending&&Object.keys(next).length!==Object.keys(drafts).length)persist(next);
  }catch{online=false}
  finally{busy=false;$('#refresh').disabled=false;await load()}
 }
@@ -114,7 +114,7 @@ async function request(path,method='GET',value){
  else delete next[id];
  persist(next);return {};
  }
- persist({...drafts,[value.id]:await seal(value)});return {entry:value};
+ const sealed=await seal(value);persist({...JSON.parse(localStorage.getItem(cache)||'{}'),[value.id]:sealed});return {entry:value};
 }
 const maintenanceTasks = {
   level: { label: 'Niveau d’eau contrôlé', category: 'Analyse de l’eau' },
@@ -316,7 +316,12 @@ async function load() {
   showStatus('Chargement du carnet…');
   $('#retry').hidden = true;
   try {
-    entries = (await request('/api/entries')).entries;
+    await chain;
+    const version=revision;
+    const result=await request('/api/entries');
+    if(version!==revision)return;
+    entries=result.entries;
+    if(!quick.contains(document.activeElement)||!current)readDay();
     for (const selector of ['[data-add]', '#export', '#import']) $(selector).disabled = false;
     showStatus();
     render();
@@ -346,7 +351,7 @@ for (const field of Object.values(filters)) {
   });
 }
 
-$('[data-add]').addEventListener('click', () => openEditor(null, 'journal'));
+$('[data-add]').addEventListener('click',goDaily);
 review.addEventListener('change', render);
 $('#retry').addEventListener('click', load);
 $('#close').addEventListener('click', () => editor.close());
@@ -375,7 +380,7 @@ form.addEventListener('submit', async event => {
     editingId ??= crypto.randomUUID();
     const id = editingId;
     const isNew = $('#delete').hidden;
-    const { entry } = await request('/api/entries', 'POST', { id, ...data });
+    const { entry } = await request('/api/entries', 'POST', { id, daily:!!entries.find(x=>x.id===id)?.daily, ...data });
     entries = [entry, ...entries.filter(item => item.id !== id)];
     if (isNew) {
       source = entry.source;
@@ -444,8 +449,84 @@ backupInput.addEventListener('change', async () => {
   }
 });
 
+const panel=element('section','','daily');
+panel.id='daily';
+panel.innerHTML=`
+ <div class="dayhead"><h2>Fiche du jour</h2><label>Date de l’entretien<input id="day" type="date" required max="9999-12-31"></label></div>
+ <p id="saved" role="status">Ouverture…</p>
+ <form id="quick"><fieldset disabled>
+ <legend>Gestes effectués</legend>
+ <div class="task-grid"></div>
+ <div class="fields">
+ <label>pH<input name="ph" inputmode="decimal" maxlength="32" placeholder="Mesure"></label>
+ <label>Chlore<input name="chlorine" maxlength="40" placeholder="Valeur et unité"></label>
+ <label>Produit<input name="product" maxlength="200" placeholder="Nom du produit"></label>
+ <label>Quantité<input name="dose" maxlength="100" placeholder="Quantité et unité"></label>
+ <label class="wide">Notes<textarea rows="2" name="notes" maxlength="4000" placeholder="Ce que tu as observé ou ce qui reste à faire…"></textarea></label>
+ </div></fieldset></form>
+ <div class="dayfoot"><button class="outline" type="button" id="more">Autre intervention</button><button type="button" class="outline" id="past">Voir l’historique ↓</button></div>`;
+const sharing=element('details','','family-options');
+$('.sync').before(panel,sharing);
+sharing.append(element('summary','Partage avec la famille (facultatif)'),$('.sync'));
+$('.sync details p').textContent='La fiche se remplit automatiquement sur cet appareil. Pour que les proches la voient, retrouve-la dans l’historique et touche Partager. Confirme avec « Create » sur GitHub sans modifier le texte chiffré. Ton pseudo et la date seront publics. Reviens ici et actualise pour vérifier la mention « Partagé ».';
+const day=$('#day'),quick=$('#quick'),feedback=$('#saved'),group=quick.querySelector('fieldset');
+const dayTasks=quick.querySelector('.task-grid');
+dayTasks.append(...Array.from(taskGrid.children,n=>n.cloneNode(true)));
+const noteFields=['ph','chlorine','product','dose','notes'];
+let current=null,chain=Promise.resolve(),pending=0,failed=false,revision=0,repaint;
+day.value=localDate();
+$('#book .hero p').textContent='Coche les gestes au fur et à mesure. La fiche reste sur cet appareil et rejoint automatiquement l’historique.';
+$('[data-add]').textContent='Ma fiche du jour';
+$('#more').onclick=()=>openEditor(null,'journal');
+$('#past').onclick=()=>$('.journal').scrollIntoView();
+function goDaily(){
+ if(!pending&&!failed){day.value=localDate();readDay()}
+ panel.scrollIntoView();
+}
+function readDay(){
+ if(pending||failed)return;
+ group.disabled=!day.value;
+ current=entries.find(x=>x.daily&&x.source==='journal'&&x.date===day.value)||null;
+ quick.reset();
+ for(const n of noteFields)quick.elements[n].value=current?.[n]||'';
+ for(const c of dayTasks.querySelectorAll('input'))c.checked=current?.tasks?.includes(c.value)||false;
+ panel.querySelector('h2').textContent=day.value===localDate()?'Fiche du jour':'Fiche d’entretien';
+ feedback.textContent=!day.value?'Choisis une date.':current?(drafts[current.id]?'✓ Enregistré sur cet appareil':'Fiche partagée · Les modifications resteront sur cet appareil'):'Enregistrement automatique sur cet appareil';
+}
+day.onchange=async()=>{day.disabled=true;await chain;day.disabled=failed;readDay()};
+quick.onsubmit=e=>e.preventDefault();
+quick.oninput=()=>{
+ if(!day.value)return;
+ const fields=new FormData(quick),tasks=fields.getAll('tasks');
+ const props=Object.fromEntries(noteFields.map(n=>[n,fields.get(n)]));
+ const kinds=new Set(tasks.map(k=>maintenanceTasks[k].category));
+ if(props.product||props.dose)kinds.add('Traitement');
+ if(props.ph||props.chlorine)kinds.add('Analyse de l’eau');
+ const empty=!tasks.length&&!Object.values(props).some(v=>v.trim());
+ if(!current&&empty)return;
+ const entry={...current,id:current?.id||crypto.randomUUID(),source:'journal',daily:true,date:day.value,tasks,...props,
+ title:tasks.length===1?maintenanceTasks[tasks[0]].label:'Entretien de la piscine',
+ category:kinds.size===1?[...kinds][0]:'Autre'};
+ current=entry;
+ const rev=++revision;
+ pending++;failed=false;feedback.textContent='Enregistrement…';
+ chain=chain.then(async()=>{
+ if(empty)await request('/api/entries/'+entry.id,'DELETE');
+ else await request('/api/entries','POST',entry);
+ entries=entries.filter(x=>x.id!==entry.id);
+ if(!empty)entries.unshift(entry);
+ if(rev===revision){
+ if(empty)current=null;
+ failed=false;day.disabled=false;
+ feedback.textContent=empty?'Fiche vide · Aucun geste enregistré':'✓ Enregistré sur cet appareil';
+ clearTimeout(repaint);repaint=setTimeout(()=>{if(!pending&&!failed)load()},350);
+ }
+ }).catch(()=>{if(rev===revision){failed=true;day.disabled=true;feedback.textContent='Échec de la sauvegarde. Garde cette page ouverte, vérifie le stockage et réessaie en modifiant la fiche.'}}).finally(()=>{pending--});
+};
+window.addEventListener('beforeunload',e=>{if(pending||failed){e.preventDefault();e.returnValue=''}});
+
 const pendingBox=element('div','');pendingBox.id='pending';$('.sync').append(pendingBox);
 $('#refresh').onclick=sync;
-window.addEventListener('focus',()=>{if(!editor.open&&Object.keys(drafts).length)sync()});
+window.addEventListener('focus',()=>{if(!editor.open&&!quick.contains(document.activeElement)&&Object.keys(drafts).length)sync()});
 load().then(sync);
 }

@@ -218,4 +218,11 @@ dialog::backdrop { background: #052d38a8; }
   .hero-photo .hero-family { width: clamp(85px,27vw,140px); right: .65rem; bottom: .65rem; border-width: 2px; }
 }
 
-.sync{background:#e5f5f0;padding:16px;border-radius:16px;margin:18px 0;color:#114846;line-height:1.55}.sync summary{cursor:pointer;margin-top:8px}.sync button,.entry button{margin:4px;font-size:.92rem;padding:8px 12px}.sync a{color:#064a54;font-weight:700}.sync p{max-width:70ch}.entry{overflow-wrap:anywhere} [hidden]{display:none!important}
+.sync{background:#e5f5f0;padding:16px;border-radius:16px;margin:18px 0;color:#114846;line-height:1.55}.sync summary{cursor:pointer;margin-top:8px}.sync button,.entry button{margin:4px;font-size:.92rem;padding:8px 12px}.sync a{color:#064a54;font-weight:700}.sync p{max-width:70ch}.entry{overflow-wrap:anywhere} [hidden]{display:none!important}.daily{margin:1.2rem 0;background:#fff;padding:clamp(15px,3vw,30px);border:1px solid var(--line);border-radius:20px;scroll-margin-top:12px}
+.dayhead,.dayfoot{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+.dayhead h2{margin:0}.dayhead label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.dayhead input{width:auto;margin:0}
+#saved{color:#10665a;font-size:.95rem;background:#e5f5f0;padding:.75rem;border-radius:10px}
+#quick fieldset{margin:0;padding:0;border:none;min-width:0}#quick legend{font-weight:700;margin-bottom:.6rem}#quick .task-grid{gap:7px;margin-bottom:1.2rem}
+#quick label.check{min-height:48px;padding:.65rem;cursor:pointer}#quick input,#quick textarea{font-size:16px}
+.dayfoot{margin-top:12px}.dayfoot button{font-size:.9rem}.family-options summary{cursor:pointer;color:var(--teal);font-weight:650;padding:.6rem}
+@media(max-width:680px){#book .hero-photo .hero-photos{min-height:115px}#book .hero-photo .hero-content{padding:1rem}#book .hero h1{font-size:2rem}#book .hero p{display:none}#book .hero-actions{margin-top:.7rem}#book .hero-actions>*{font-size:.88rem;padding:.6rem}.dayhead label{width:100%;justify-content:space-between}.dayfoot button{width:100%}#quick .fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
