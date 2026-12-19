@@ -1,22 +1,41 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#063f49"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>Piscine • Ma visite</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#063f49"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://rickilolo.github.io; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>Piscine • Accueil</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f0f6f5;color:#103e46;font:16px/1.45 system-ui,sans-serif}main{max-width:680px;margin:auto;padding:16px 14px 45px}header{position:relative;overflow:hidden;background:linear-gradient(115deg,#073b49,#047d84);color:white;border-radius:22px;padding:24px 21px 31px}svg{position:absolute;bottom:0;left:0;width:100%;height:64px}h1{font:normal 35px Georgia;margin:7px 0 15px}header small{letter-spacing:2px;color:#b9ffeb;font-weight:700}section,details{background:white;border:1px solid #d5e5e3;border-radius:18px;margin:12px 0;padding:16px}h2{font-size:18px;margin:0 0 12px}label,summary{font-size:14px;font-weight:650}summary{cursor:pointer}input,textarea,button{font:inherit;font-size:16px;min-width:0}input:not([type=checkbox]),textarea{display:block;color:#12383b;background:#f7fbfa;border:1px solid #b9d1ce;border-radius:11px;width:100%;min-height:46px;padding:10px;margin-top:5px}input[type=date],input[type=time]{appearance:none}label{min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}#tasks{display:grid;gap:7px}#tasks label{display:flex;align-items:center;gap:12px;min-height:49px;padding:9px 12px;background:#f3f7f7;border-radius:10px;cursor:pointer}#tasks label:has(:checked){background:#ccf4e7;color:#005947}input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:#057368}button{background:#086961;color:white;border:0;border-radius:13px;width:100%;padding:14px;font-weight:650;cursor:pointer}button.light{background:#dceeea;color:#06584f;margin-top:9px}button:disabled{opacity:.55}p,li{font-size:14px}li{margin:10px 0}ol{padding-left:22px}#count{float:right;color:#03685c;font-size:14px}#message{font-weight:650}textarea{resize:vertical}footer{font-size:13px;color:#486568;text-align:center}a{color:#00615d}@media(min-width:550px){#tasks{grid-template-columns:1fr 1fr}}
-</style></head>
-<body><main><header><small>CARNET DE PISCINE</small><h1>Ma visite</h1>
+[hidden]{display:none!important}select{font:inherit;font-size:16px;width:100%;padding:11px 6px;background:#f7fbfa;color:#103e46;border:1px solid #b9d1ce;border-radius:11px;margin-top:5px}header{padding-bottom:54px}header small{cursor:pointer}header h1{margin-bottom:0}#home{margin-top:16px}.choice{display:grid;grid-template-columns:48px 1fr 16px;align-items:center;text-align:left;gap:14px;margin:12px 0;padding:24px 16px;border:1px solid #cde2df;background:white;color:#0c414a;border-radius:19px;box-shadow:0 6px 20px #173a3908}.choice:first-child{background:#09695e;color:white}.choice b{font-size:18px}.choice span{display:block;font-size:14px;font-weight:400;margin-top:4px}.choice i{display:grid;place-items:center;background:#ccf6e8;color:#04584f;font:26px Georgia;height:48px;border-radius:15px}.choice em{font-size:24px;font-style:normal}#back{width:auto;padding:8px 0;background:none;color:#086961}#types{display:flex;flex-wrap:wrap;gap:7px}#types button{font-size:14px;width:auto;padding:11px 13px;background:#edf5f4;color:#124a50;border:1px solid #cde2df}#types [aria-pressed=true]{color:white;background:#06665d}#amounts{display:grid;grid-template-columns:105px minmax(0,1fr);gap:10px}#warning{border-radius:11px;background:#fff2d6;color:#644615;padding:11px}.info{font-size:14px;padding:12px;background:#e8f7f4;border-radius:11px}#confirmDose{display:flex;align-items:center;gap:10px}#confirmDose input{flex-shrink:0}.open{display:block;padding:13px;border-radius:12px;background:#086961;color:white;text-align:center;text-decoration:none;font-weight:bold;margin:10px 0}.story{border-top:1px solid #cde2df;padding:14px 0;overflow-wrap:anywhere}.story small{color:#086961;font-weight:650}.story p{margin:4px 0}#view section{margin-top:0}#view input{margin-bottom:10px}</style></head>
+<body><main><header><small>CARNET DE PISCINE</small><h1>Ma piscine</h1>
 <svg viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#21b8b2" d="M0 52Q110 2 242 45T477 38T700 52V70H0Z"/><path fill="#89e6d3" d="M0 56Q130 90 300 48T600 58V70H0Z"/></svg></header>
-<form id="visit" autocomplete="off">
+<div id="home">
+<button class="choice" id="add"><i>＋</i><div><b>Remplir le formulaire</b><span>Noter une visite et l’envoyer à Numbers</span></div><em>›</em></button>
+<button class="choice" id="read"><i>≡</i><div><b>Consulter l’historique</b><span>Carnet de papa et suivi dans Numbers</span></div><em>›</em></button></div>
+<button id="back" hidden>‹ Accueil</button>
+<div id="view" hidden>
+<section><h2>Suivi familial</h2><p>Dans Piscine, ouvre la feuille Entretien pour les visites récentes ou Archives pour le carnet papier.</p>
+<a class="open" id="cloud" target="_blank" rel="noopener noreferrer" href="https://www.icloud.com/numbers/">Ouvrir Numbers sur iCloud</a>
+<details id="config"><summary>Relier le fichier Piscine</summary><p>Dans Numbers, copie le lien de collaboration du document partagé avec les personnes invitées. Colle-le ici une fois sur cet appareil.</p>
+<input type="url" aria-label="Lien iCloud" id="url" placeholder="https://www.icloud.com/numbers/…" autocomplete="off"><button id="saveLink">Mémoriser le lien</button><button class="light" id="forget">Oublier le lien</button><p id="linkMsg" role="status"></p></details></section>
+<section><h2>Le carnet de papa</h2><p>Les 248 fiches d’origine, de 1995 à 2026. Les ajouts faits dans Numbers sont consultables dans le fichier partagé.</p>
+<form id="unlock"><label id="inviteLabel">Lien familial du carnet<input id="invite" type="password" placeholder="Colle le lien familial complet" autocomplete="off"></label>
+<label>Mot de passe familial<input id="pass" type="password" required autocomplete="off"></label><button>Afficher les archives</button><p id="locked" role="alert"></p></form>
+<div id="list" hidden><input type="search" id="query" placeholder="Année, produit ou observation…" aria-label="Rechercher dans les archives"><p id="total"></p><div id="results"></div><button id="lock" class="light">Verrouiller les archives</button></div>
+</section></div><div id="editor" hidden><form id="visit" autocomplete="off">
 <section class="grid"><label>Date<input type="date" name="day" required></label><label>Heure<input type="time" name="time" required></label><label class="full">Prénom<input name="person" maxlength="40" placeholder="Qui s’occupe de la piscine ?"></label></section>
-<section><h2><span id="count"></span>Gestes effectués</h2><div id="tasks"></div></section>
-<section><h2>Mesures et traitement</h2><div class="grid">
+<section><h2>Entretien réalisé</h2><div id="types"></div>
+<div id="productBox" hidden>
+<p id="warning">Les quantités reprises du carnet servent à consigner une intervention déjà faite. Pour traiter l’eau, respecte l’étiquette du produit et les mesures du bassin. Ne mélange jamais les produits.</p>
+<label>Produit utilisé<input name="product" maxlength="65" placeholder="Nom du produit"></label>
+<div id="amounts"><label>Quantité<input id="qty" type="text" inputmode="decimal" maxlength="9" placeholder="0"></label>
+<label>Unité<select id="unit"><option>pastilles de 20 g</option><option>galets de 200 g</option><option>galets de 250 g</option><option>galets</option><option>pastilles</option><option>g</option><option>kg</option><option>mL</option><option>L</option><option>autre</option></select></label></div>
+<input name="dose" aria-label="Quantité et unité libres" maxlength="45" placeholder="Quantité et unité" hidden>
+<p class="info" id="reference"></p><label id="confirmDose"><input type="checkbox" id="verified">J’ai vérifié la quantité réellement ajoutée</label></div></section><section><h2><span id="count"></span>Gestes effectués</h2><div id="tasks"></div></section>
+<section><h2>Mesures et notes</h2><div class="grid">
 <label>pH<input name="ph" inputmode="decimal" maxlength="12" placeholder="Mesure"></label><label>Chlore et unité<input name="chlorine" maxlength="35" placeholder="Valeur et unité"></label>
-<label>Produit<input name="product" maxlength="65" placeholder="Nom"></label><label>Quantité<input name="dose" maxlength="45" placeholder="Dose et unité"></label>
 <label class="full">Notes et suite à donner<textarea name="notes" rows="3" maxlength="500" placeholder="À signaler à la prochaine personne…"></textarea></label></div></section>
 <details id="setup"><summary>Première utilisation sur iPhone</summary>
 <ol><li>Dans Numbers, ouvre le carnet partagé enregistré dans iCloud Drive. Repère la feuille et le tableau <b>Entretien</b>.</li>
 <li>Dans Raccourcis, crée un raccourci nommé exactement <b>Piscine</b>.</li>
 <li>Ajoute l’action <b>Diviser le texte</b> (ou Scinder le texte). Comme texte, sélectionne la variable <b>Entrée du raccourci</b>. Sépare par <b>Nouvelles lignes</b>.</li>
-<li>Dans les actions de Numbers, choisis l’ajout d’un rang en bas d’un tableau. Comme valeurs, insère le résultat de la division du texte en tant que liste. Sélectionne le carnet iCloud, la feuille Entretien et son tableau à 18 colonnes.</li>
+<li>Dans les actions de Numbers, choisis l’ajout d’un rang en bas d’un tableau. Comme valeurs, insère le résultat de la division du texte en tant que liste. Sélectionne le carnet iCloud, la feuille Entretien et son tableau à 18 colonnes (Tableau 1 sur notre iPhone).</li>
 <li>Au premier envoi, autorise l’ouverture de Raccourcis si iOS le demande. Vérifie que la date est en A, le prénom en B et les notes en R. Si tout arrive dans une cellule, vérifie que tu as transmis la liste et non le texte brut.</li></ol>
 <p>Sans raccourci, copie la ligne puis colle-la dans la première cellule d’un nouveau rang vide du tableau. Utilise toujours le même document partagé.</p></details>
 <button type="submit" id="send">Envoyer à Numbers</button>
@@ -25,18 +44,109 @@
 <button type="button" class="light" id="fresh">Nouvelle visite</button></form>
 <p>Un envoi ajoute un rang. Vérifie la dernière ligne dans Numbers avant de renvoyer une fiche. Les gestes cochés valent 1, les autres 0.</p>
 <footer>La saisie reste dans cet onglet jusqu’au transfert. Fermer la page peut l’effacer.</footer>
-</main><script>
+</div></main><script>
 const el=id=>document.getElementById(id),form=el('visit'),msg=el('message');
 const labels=['Niveau d’eau contrôlé','Eau analysée','Produit ajouté','Paniers vidés','Bassin nettoyé','Filtre lavé ou rincé','Pompe vérifiée','Eau ajoutée','Mise en service','Hivernage'];
 labels.forEach((v,i)=>{const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.name='gesture';c.value=String(i);label.append(c,v);el('tasks').append(label)});
+const secret=location.hash.slice(1),family=/^[a-f0-9]{48}$/.test(secret);
+el('inviteLabel').hidden=family;
+const title=document.querySelector('h1');
+function page(id){
+ for(const n of ['home','view','editor'])el(n).hidden=n!==id;
+ el('back').hidden=id==='home';title.textContent=id==='home'?'Ma piscine':id==='view'?'Historique':'Ma visite';scrollTo(0,0)
+}
+el('add').onclick=()=>page('editor');el('read').onclick=()=>page('view');el('back').onclick=()=>page('home');
+function checkUrl(t){
+ const u=new URL(t);
+ if(u.protocol!=='https:'||!['icloud.com','www.icloud.com','share.icloud.com'].includes(u.hostname)||u.username||u.password||u.pathname.length<2)throw Error();
+ return u.href
+}
+function linked(t){el('cloud').href=t||'https://www.icloud.com/numbers/';el('cloud').textContent=t?'Ouvrir Piscine dans Numbers':'Ouvrir Numbers sur iCloud';el('config').querySelector('summary').textContent=t?'Changer le lien du carnet':'Relier le fichier Piscine'}
+try{linked(checkUrl(localStorage.getItem('poolNumbersLink')))}catch{}
+el('saveLink').onclick=()=>{try{const u=checkUrl(el('url').value.trim());linked(u);el('url').value='';localStorage.setItem('poolNumbersLink',u);el('config').open=false;el('linkMsg').textContent='Lien enregistré ici.'}catch{el('linkMsg').textContent='Vérifie le lien iCloud et autorise le stockage dans Safari.'}};
+el('forget').onclick=()=>{linked('');el('linkMsg').textContent='Lien retiré.';localStorage.removeItem('poolNumbersLink')};
+let records=[];
+function draw(){
+ const target=el('results');target.replaceChildren();
+ const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const terms=fold(el('query').value).trim().split(/\s+/);let count=0;
+ for(const x of records){
+ const date=x.date?x.date.split('-').reverse().join('/'):x.dateText;
+ const line=[x.product,x.dose].filter(Boolean).join(' • ');
+ const note=[x.notes,x.reference,x.needsReview?'Lecture à vérifier':''].filter(Boolean).join(' — ');
+ if(!terms.every(t=>fold([date,line,x.title,note,x.dateText].join(' ')).includes(t)))continue;
+ count++;const box=document.createElement('article');box.className='story';
+ for(const [tag,value] of [['small',date],['p',x.title],['b',line],['p',note]])if(value){const n=document.createElement(tag);n.textContent=value;box.append(n)}
+ target.append(box)
+ }
+ el('total').textContent=count+' fiche'+(count===1?'':'s')
+}
+el('query').oninput=draw;
+el('lock').onclick=()=>{records=[];el('query').value='';draw();el('list').hidden=true;el('unlock').hidden=false};
+el('unlock').onsubmit=async e=>{
+ e.preventDefault();const m=el('locked');m.textContent='Ouverture…';
+ const code=family?secret:el('invite').value.trim().split('#').pop();
+ if(!/^[a-f0-9]{48}$/.test(code)){m.textContent='Colle le lien familial avec sa partie après le signe #.';return}
+ try{
+ const res=await fetch('https://rickilolo.github.io/carnet-piscine-acces/famille/coffre.bin',{credentials:'omit'});
+ if(!res.ok)throw Error();
+ const bytes=new Uint8Array(await res.arrayBuffer());
+ const src=await crypto.subtle.importKey('raw',new TextEncoder().encode(code+':'+el('pass').value),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes.slice(0,16),iterations:600000,hash:'SHA-256'},src,{name:'AES-GCM',length:256},false,['decrypt']);
+ const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(16,28)},key,bytes.slice(28));
+ const doc=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ records=doc.rows.filter(x=>x.source==='archive').sort((a,b)=>b.date.localeCompare(a.date));draw();m.textContent='';el('unlock').hidden=true;el('list').hidden=false;
+ }catch{m.textContent='Vérifie le lien, le mot de passe et la connexion Internet.'}
+ finally{el('unlock').reset()}
+};
+const presets=[
+ ['Chlore choc','Chlore choc','45','pastilles de 20 g','Carnet du 09/09/2026'],
+ ['Chlore lent','Chlore lent','1','galets de 200 g','Galet consigné le 03/05/2008'],
+ ['pH +','pH+','1','kg','Carnet du 03/06/2025'],
+ ['pH −','pH−','','g','Quantité à saisir'],
+ ['Choc en granulés','Chlore choc en granulés','900','g','Carnet du 16/07/2021'],
+ ['Autre produit','','','autre','Saisis le produit et sa quantité'],
+ ['Sans produit','','','','']
+];
+const prod=form.elements.product,dose=form.elements.dose,qty=el('qty'),unit=el('unit'),ok=el('verified'),added=form.querySelector('input[value="2"]');
+let chosen=-1;
+function choose(i){
+ const p=presets[i];chosen=i;
+ [...el('types').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ added.checked=!!p[3];el('productBox').hidden=!added.checked;
+ prod.value=p[1];qty.value=p[2];unit.value=p[3]||'g';dose.value='';ok.checked=false;display();refresh();
+}
+function display(){
+ const free=unit.value==='autre';qty.disabled=free;dose.hidden=!free;
+ const part=qty.value.trim().replace(',','.'),num=Number(part);
+ const weight=unit.value.match(/de (\d+) g/);
+ el('reference').textContent=presets[chosen][4]+(weight&&num>0?' · Soit '+(num*Number(weight[1])).toLocaleString('fr-FR')+' g':'')
+}
+presets.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p[0];b.onclick=()=>{if(i!==chosen)choose(i)};el('types').append(b)});
+added.onchange=()=>{choose(added.checked?5:6);if(added.checked)el('types').scrollIntoView()};
+for(const c of [qty,unit,prod,dose])c.oninput=()=>{ok.checked=false;display()};
+prod.onchange=()=>{if(prod.value!==presets[chosen][1]&&chosen!==5){qty.value='';dose.value='';ok.checked=false;el('reference').textContent='Produit modifié. Indique la quantité utilisée.'}};
+function fill(f){
+ if(!added.checked){f.set('product','');f.set('dose','');return}
+ if(!prod.value.trim())throw Error('Indique le nom du produit.');
+ let val=dose.value.trim();
+ if(unit.value!=='autre'){
+ const n=qty.value.trim().replace(',','.');
+ if(!/^\d+(?:\.\d+)?$/.test(n)||Number(n)<=0)throw Error('Vérifie la quantité indiquée.');
+ let label=unit.value;if(Number(n)===1)label=label.replace('galets','galet').replace('pastilles','pastille');
+ val=n.replace('.',',')+' '+label;
+ }
+ if(!val||!ok.checked)throw Error('Vérifie la quantité réellement utilisée et coche la confirmation sous le produit.');
+ f.set('product',prod.value);f.set('dose',val)
+}
 function clean(v){const s=String(v||'').replace(/[\s\u0000-\u001f]+/g,' ').trim();return /^[=+@-]/.test(s)?"'"+s:s}
-function row(f){
+function row(f){fill(f);
  const selected=f.getAll('gesture'),get=k=>clean(f.get(k));
  if(!selected.length&&!['ph','chlorine','product','dose','notes'].some(get))throw Error('Coche au moins un geste ou renseigne une mesure, un produit ou une note.');
  return [get('day').split('-').reverse().join('/'),get('person'),...labels.map((_,i)=>selected.includes(String(i))?'1':'0'),...['ph','chlorine','product','dose','time','notes'].map(get)]
 }
-function refresh(){const n=form.querySelectorAll('input:checked').length;el('count').textContent=n+' / 10';msg.textContent='';el('fallback').hidden=true}
-function reset(){form.reset();const d=new Date(),two=x=>String(x).padStart(2,'0');form.elements.day.value=[d.getFullYear(),two(d.getMonth()+1),two(d.getDate())].join('-');form.elements.time.value=two(d.getHours())+':'+two(d.getMinutes());refresh()}
+function refresh(){const n=form.querySelectorAll('[name=gesture]:checked').length;el('count').textContent=n+' / 10';msg.textContent='';el('fallback').hidden=true}
+function reset(){form.reset();choose(6);const d=new Date(),two=x=>String(x).padStart(2,'0');form.elements.day.value=[d.getFullYear(),two(d.getMonth()+1),two(d.getDate())].join('-');form.elements.time.value=two(d.getHours())+':'+two(d.getMinutes());refresh()}
 let sent='';
 form.oninput=refresh;
 form.onsubmit=e=>{e.preventDefault();try{
