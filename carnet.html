@@ -1,0 +1,63 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carnet de piscine</title>
+<script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:12px;max-width:740px;background:#eff7f5;font:16px/1.45 system-ui;color:#113e43}header{background:linear-gradient(115deg,#043d49,#007f82);color:white;padding:19px;border-radius:20px;position:relative;overflow:hidden}header:after{content:"";position:absolute;right:-30px;bottom:-52px;width:180px;height:90px;border-radius:50%;background:#75efcf55;box-shadow:-60px 10px #53dfe766}h1{font:30px Georgia;margin:5px 0}small{font-size:13px;font-weight:600}header small{letter-spacing:2px;color:#b1f8e6}nav,.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}input,select,textarea,button{font:inherit;width:100%;min-width:0;padding:11px;border:1px solid #bbd5d3;border-radius:12px;background:white;color:inherit}button{font-weight:650;cursor:pointer}button.active,form button{background:#006b66;color:white}button:disabled{opacity:.55}label{display:block;min-width:0;font-size:14px;font-weight:600;margin:6px 0}label input,label select,textarea{display:block;font:16px system-ui;margin-top:4px}form,article{background:white;border-radius:16px;margin:10px 0;padding:15px;overflow-wrap:anywhere}article{border-left:4px solid #30ac98}article small{color:#08685f}h3,p{margin:5px 0}input[type=checkbox]{display:inline;width:20px;height:20px;vertical-align:middle;accent-color:#007970;margin-right:9px}#checks label{padding:5px 0}#status{font-weight:650;color:#075b54}#hint{font-size:14px;color:#85500f}input[type=date]{appearance:none;min-height:44px}
+</style>
+<header><small>PISCINE EN FAMILLE</small><h1>Le carnet de papa</h1><div id="count">Ouvre cette page depuis le carnet Grist.</div></header>
+<nav><button id="add" disabled>＋ Entretien</button><button id="read" class="active">Historique</button></nav>
+<p id="status" role="status"></p>
+<section id="history"><input id="q" type="search" placeholder="Rechercher une date, un produit, un prénom…" aria-label="Recherche"><select id="scope" aria-label="Origine"><option value="">Toutes les fiches</option><option>Famille</option><option>Archives</option></select><div id="rows"></div></section>
+<form hidden id="edit">
+<div class="pair"><label>Date<input type="date" id="day" required></label><label>Prénom<input id="who" required maxlength="45" pattern=".*\S.*"></label></div>
+<label>Intervention<select id="type"><option>Entretien courant</option><option>Chlore choc</option><option>Chlore lent</option><option>pH +</option><option>pH −</option><option>Autre produit</option></select></label>
+<div id="treat" hidden><label>Produit<input id="product" maxlength="80"></label><label>Quantité utilisée, avec unité<input id="dose" maxlength="65"></label><p id="hint">Les valeurs préremplies viennent des anciennes fiches. Elles servent à noter un entretien déjà réalisé et ne constituent pas une consigne de dosage.</p><label><input id="ok" type="checkbox">Je confirme la quantité réellement utilisée</label></div>
+<div id="checks"></div>
+<div class="pair"><label>pH<input id="ph" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?"></label><label>Chlore et unité<input id="cl" maxlength="40"></label></div>
+<label>Notes et suite à donner<textarea id="notes" rows="3" maxlength="1200"></textarea></label>
+<button id="save">Enregistrer dans le carnet</button><p id="error" role="alert"></p></form>
+<script>
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),say=s=>$('status').textContent=s;
+let data=[],busy=false;
+const iso=d=>d instanceof Date?d.toISOString().slice(0,10):typeof d==='number'?new Date(d*1000).toISOString().slice(0,10):String(d||'').slice(0,10);
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function draw(){
+ $('rows').replaceChildren();let n=0;
+ for(const r of data){
+ if(v('scope')&&r.Origine!==v('scope'))continue;
+ const date=iso(r.Date).split('-').reverse().join('/')||r.Date_manuscrite||'Date incertaine';
+ const fields=[['small',[date,r.Prenom,r.Origine].filter(Boolean).join(' · ')],['h3',r.Intervention],['b',[r.Produit,r.Quantite].filter(Boolean).join(' • ')],['p',[r.pH!=null&&'pH '+r.pH,r.Chlore&&'Chlore '+r.Chlore].filter(Boolean).join(' · ')],['p',r.Notes],['small',[r.Reference,String(r.A_verifier).toLowerCase()==='true'&&'Lecture à vérifier'].filter(Boolean).join(' · ')]];
+ const hay=fold(fields.map(x=>x[1]).join(' ')+' '+iso(r.Date));
+ if(!fold(v('q')).split(/\s+/).every(t=>hay.includes(t)))continue;
+ const box=document.createElement('article');for(const [tag,val] of fields)if(val){const child=document.createElement(tag);child.textContent=val;box.append(child)}
+ $('rows').append(box);n++}
+ $('count').textContent=n+' / '+data.length+' fiches';
+}
+$('q').oninput=$('scope').onchange=draw;
+function page(edit){$('edit').hidden=!edit;$('history').hidden=edit;$('read').className=edit?'':'active';$('add').className=edit?'active':'';say('');window.scrollTo(0,0)}
+$('read').onclick=()=>page(false);$('add').onclick=()=>page(true);
+for(const label of ['Niveau contrôlé','Eau analysée','Paniers vidés','Bassin nettoyé','Filtre lavé ou rincé','Pompe vérifiée','Eau ajoutée','Mise en service','Hivernage']){
+ const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=label;l.append(c,label);$('checks').append(l)}
+function preset(){
+ const i=$('type').selectedIndex;
+ $('treat').hidden=!i;for(const k of ['product','dose','ok'])$(k).required=!!i;
+ $('product').value=i&&i<5?v('type'):'';$('dose').value=['','45 pastilles de 20 g','1 galet de 200 g','1 kg','',''][i];$('ok').checked=false;
+}
+$('type').onchange=preset;$('product').oninput=()=>{$('dose').value='';$('ok').checked=false};$('dose').oninput=()=>$('ok').checked=false;
+function reset(){const d=new Date();$('edit').reset();$('day').value=new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);preset()}
+reset();
+$('edit').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;
+ const gestures=Array.from(document.querySelectorAll('#checks input:checked'),x=>x.value);
+ $('error').textContent='';
+ if(!gestures.length&&!['ph','cl','product','notes'].some(v)){$('error').textContent='Coche un geste ou indique une mesure ou une note.';return}
+ const fields={Date:Date.parse(v('day'))/1000,Intervention:v('type'),Produit:v('product'),Quantite:v('dose'),Prenom:v('who'),Notes:[gestures.join(', '),v('notes')].filter(Boolean).join(' — '),pH:v('ph')?Number(v('ph').replace(',','.')):null,Chlore:v('cl'),Categorie:v('product')?'Traitement':'Entretien',Origine:'Famille',Identifiant:crypto.randomUUID()};
+ busy=true;$('save').disabled=true;
+ try{await grist.docApi.applyUserActions([['AddRecord','Piscine_Castanet',null,fields]]);reset();$('q').value=$('scope').value='';draw();page(false);say('Entretien enregistré dans Grist.')}
+ catch{$('error').textContent='Enregistrement non confirmé. Vérifie le carnet et tes droits de modification avant de réessayer.'}
+ finally{busy=false;$('save').disabled=false}
+};
+if(window.parent!==window&&window.grist){
+ grist.ready({requiredAccess:'full'});
+ grist.onRecords(records=>{data=[...records].sort((a,b)=>iso(b.Date).localeCompare(iso(a.Date))||b.id-a.id);draw();$('add').disabled=false});
+}
+</script></html>
