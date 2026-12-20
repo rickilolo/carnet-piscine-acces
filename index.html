@@ -9,7 +9,7 @@ details{background:white;border-radius:14px;padding:12px;margin:9px 0}summary{cu
 <header id="banner"><small>CASTANET · PISCINE EN FAMILLE</small><h1 id="heading">Le carnet de papa</h1><div id="count">Chargement du carnet…</div></header>
 <button id="back" hidden>‹ Accueil</button>
 <section id="home"><div class="cards">
-<button id="add" disabled><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 7v10M7 12h10"/></svg><b>Nouvel entretien</b><span>Formulaire · accès en écriture</span></button>
+<button id="add" disabled><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 7v10M7 12h10"/></svg><b>Nouvel entretien</b><span>Remplir le formulaire</span></button>
 <button id="read"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 3 6M3 5v7h6M12 7v5l4 2"/></svg><b>Historique</b><span>Rechercher une fiche</span></button>
 <button id="guideBtn"><svg viewBox="0 0 24 24"><path d="M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14"/></svg><b>Guide illustré</b><span>Prendre le relais</span></button>
 <button id="backupBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><b>Sauvegarde</b><span>Mail ou iCloud Drive</span></button>
@@ -26,7 +26,14 @@ details{background:white;border-radius:14px;padding:12px;margin:9px 0}summary{cu
 <label><input type="checkbox" id="partial">Dates incomplètes uniquement</label>
 <select id="order" aria-label="Tri"><option value="">Plus récentes en premier</option><option value="asc">Plus anciennes en premier</option></select></details>
 <button id="clear" hidden>Réinitialiser les filtres</button><p id="empty" hidden></p><div id="rows"></div></section>
-<section id="edit" hidden><article><h2>Remplir le formulaire</h2><p>Ouvre le carnet avec ton compte autorisé, puis touche « Nouvel entretien » pour enregistrer ta visite.</p><a id="author">Ouvrir le carnet en écriture ↗</a></article></section>
+<form hidden id="edit"><small>Les fiches sont publiques. Évite les informations personnelles dans les notes.</small>
+<div class="pair"><label>Date<input type="date" id="day" required></label><label>Prénom<input id="who" required maxlength="45" pattern=".*\S.*"></label></div>
+<label>Intervention<select id="type"><option>Entretien courant</option><option>Chlore choc</option><option>Chlore lent</option><option>pH +</option><option>pH −</option><option>Autre produit</option></select></label>
+<div id="treat" hidden><label>Produit<input id="product" maxlength="80"></label><label>Quantité utilisée, avec unité<input id="dose" maxlength="65"></label><p id="hint">Les valeurs préremplies viennent des anciennes fiches. Elles servent à noter un entretien déjà réalisé et ne constituent pas une consigne de dosage.</p><label><input id="ok" type="checkbox">Je confirme la quantité réellement utilisée</label></div>
+<div id="checks"></div>
+<div class="pair"><label>pH<input id="ph" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?"></label><label>Chlore et unité<input id="cl" maxlength="40"></label></div>
+<label>Notes et suite à donner<textarea id="notes" rows="3" maxlength="1200"></textarea></label>
+<button id="save">Enregistrer dans le carnet</button><p id="error" role="alert"></p></form>
 <script>
 const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),say=s=>$('status').textContent=s;
 let data=[],busy=false;
@@ -127,6 +134,39 @@ async function prepare(){
 $('again').onclick=prepare;
 $('share').onclick=async()=>{if(!file)return;try{await navigator.share({files:[file],title:'Carnet de piscine'})}catch(e){if(e.name!=='AbortError')$('backupInfo').textContent='Partage indisponible. Utilise le téléchargement puis ouvre Fichiers.'}};
 
+for(const label of ['Niveau contrôlé','Eau analysée','Paniers vidés','Bassin nettoyé','Filtre lavé ou rincé','Pompe vérifiée','Eau ajoutée','Mise en service','Hivernage']){
+ const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=label;l.append(c,label);$('checks').append(l)}
+function preset(){
+ const i=$('type').selectedIndex;
+ $('treat').hidden=!i;for(const k of ['product','dose','ok'])$(k).required=!!i;
+ $('product').value=i&&i<5?v('type'):'';$('dose').value=['','45 pastilles de 20 g','1 galet de 200 g','1 kg','',''][i];$('ok').checked=false;
+}
+$('type').onchange=preset;$('product').oninput=()=>{$('dose').value='';$('ok').checked=false};$('dose').oninput=()=>$('ok').checked=false;
+function reset(){const d=new Date();$('edit').reset();$('day').value=new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);preset()}
+reset();
+$('edit').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;
+ const gestures=Array.from(document.querySelectorAll('#checks input:checked'),x=>x.value);
+ $('error').textContent='';
+ if(!gestures.length&&!['ph','cl','product','notes'].some(v)){$('error').textContent='Coche un geste ou indique une mesure ou une note.';return}
+ const fields={Date:Date.parse(v('day'))/1000,Intervention:v('type'),Produit:v('product'),Quantite:v('dose'),Prenom:v('who'),Notes:[gestures.join(', '),v('notes')].filter(Boolean).join(' — '),pH:v('ph')?Number(v('ph').replace(',','.')):null,Chlore:v('cl'),Categorie:v('product')?'Traitement':'Entretien'};
+ busy=true;$('save').disabled=true;
+
+ $('save').textContent='Enregistrement…';
+ let saved=false;
+ try{
+ const response=await fetch('https://docs.getgrist.com/api/s/2vTeaUjHnwvxCz5bsm1w9Z/tables/Piscine_Castanet/records?utm_source=grist-forms',{
+ method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({records:[{fields}]}),signal:AbortSignal.timeout(20000)});
+ if(!response.ok)throw Error('HTTP '+response.status);
+ const id=(await response.json()).records?.[0]?.id;
+ if(!id)throw Error('sans confirmation');
+ saved=true;reset();clearAll();page(false);say('Entretien enregistré. Actualisation…');await sync();
+ say(data.some(x=>x.id===id)?'Entretien enregistré et vérifié dans le carnet.':'Fiche enregistrée. Actualise le carnet pour la voir, sans la renvoyer.');
+ }catch(e){
+ if(saved){say('Fiche enregistrée. Actualise le carnet.')}
+ else $('error').textContent='Envoi non confirmé ('+e.message+'). Vérifie l’historique avant de réessayer. Ta saisie reste dans ce formulaire.'
+ }finally{busy=false;$('save').disabled=false;$('save').textContent='Enregistrer dans le carnet'}
+};
 const docId=location.hash.slice(1);
 const valid=/^[a-zA-Z0-9]{12,32}$/.test(docId);
 const editURL='https://docs.getgrist.com/'+encodeURIComponent(docId)+'/PiscineCastanet/p/2?style=singlePage';
@@ -143,7 +183,7 @@ async function sync(){
  try{
  const t=await fetchTable('Piscine_Castanet');
  data=t.id.map((_,i)=>Object.fromEntries(Object.keys(t).map(k=>[k,t[k][i]]))).sort((a,b)=>iso(b.Date).localeCompare(iso(a.Date))||b.id-a.id);
- choices();draw();$('add').disabled=false;$('author').href=editURL;
+ data.forEach(r=>{if(!r.Origine)r.Origine='Famille'});choices();draw();$('add').disabled=false;
  say('');if(!ready||$('family').hidden)loadGuide();ready=true;
  }catch{
  if(!ready&&valid){
