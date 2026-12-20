@@ -89,7 +89,7 @@ async function requestDelete(r,date){
  try{
  const current=await settings();if(token!==session)return;config=current;
  $('guardTitle').textContent=config?'Supprimer cette fiche ?':'Créer le mot de passe';
- $('explain').textContent=config?'La fiche sera retirée du carnet pour toute la famille.':'Première utilisation par le propriétaire. Choisis au moins 14 caractères uniques, par exemple plusieurs mots aléatoires. Le carnet public conserve une empreinte de vérification. N’utilise aucun mot de passe existant. Cette étape ne supprime rien.';
+ $('explain').textContent=config?'La fiche sera retirée du carnet pour toute la famille.':'Première utilisation par le propriétaire. Choisis au moins 8 caractères pour ce mot de passe. Le carnet public conserve une empreinte de vérification. N’utilise aucun mot de passe existant. Cette étape ne supprime rien.';
  $('pwlabel').hidden=false;$('twice').hidden=!!config;
  $('allow').textContent=config?'Supprimer':'Créer';$('allow').disabled=false;
  }catch{$('explain').textContent='Vérification impossible. Ferme cette fenêtre et recharge le carnet.'}
@@ -100,7 +100,7 @@ $('allow').onclick=async()=>{
  pending=true;$('cancel').disabled=$('allow').disabled=true;$('fail').textContent='';
  try{
  if(!pw){$('fail').textContent='Saisis le mot de passe.';return}
- if(!config&&(pw.trim().length<14||pw!==$('pw2').value)){$('fail').textContent='Utilise au moins 14 caractères et deux saisies identiques.';return}
+ if(!config&&(pw.trim().length<8||pw!==$('pw2').value)){$('fail').textContent='Utilise au moins 8 caractères et deux saisies identiques.';return}
  const salt=config?.salt||crypto.randomUUID(),check=await digest(pw,salt);
  if(config&&check!==config.check){$('fail').textContent='Mot de passe incorrect. Aucune suppression.';clearPW();return}
  if(JSON.stringify(await settings())!==JSON.stringify(config))throw Error();
