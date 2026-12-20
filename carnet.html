@@ -4,7 +4,7 @@
 *{box-sizing:border-box}body{margin:0 auto;padding:12px;max-width:740px;background:#eff7f5;font:16px/1.45 system-ui;color:#113e43}header{background:linear-gradient(115deg,#043d49,#007f82);color:white;padding:19px;border-radius:20px;position:relative;overflow:hidden}header:after{content:"";position:absolute;right:-30px;bottom:-52px;width:180px;height:90px;border-radius:50%;background:#75efcf55;box-shadow:-60px 10px #53dfe766}h1{font:30px Georgia;margin:5px 0}small{font-size:13px;font-weight:600}header small{letter-spacing:2px;color:#b1f8e6}nav,.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}input,select,textarea,button{font:inherit;width:100%;min-width:0;padding:11px;border:1px solid #bbd5d3;border-radius:12px;background:white;color:inherit}button{font-weight:650;cursor:pointer}button.active,form button{background:#006b66;color:white}button:disabled{opacity:.55}label{display:block;min-width:0;font-size:14px;font-weight:600;margin:6px 0}label input,label select,textarea{display:block;font:16px system-ui;margin-top:4px}form,article{background:white;border-radius:16px;margin:10px 0;padding:15px;overflow-wrap:anywhere}article{border-left:4px solid #30ac98}article small{color:#08685f}h3,p{margin:5px 0}input[type=checkbox]{display:inline;width:20px;height:20px;vertical-align:middle;accent-color:#007970;margin-right:9px}#checks label{padding:5px 0}#status{font-weight:650;color:#075b54}#hint{font-size:14px;color:#85500f}input[type=date]{appearance:none;min-height:44px}
 details{background:white;border-radius:14px;padding:12px;margin:9px 0}summary{cursor:pointer;color:#006b66;font-weight:bold}select{font-size:16px}#clear{font-size:14px;padding:7px}#empty{text-align:center;padding:20px}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}#scope{margin-top:8px}article small{display:block}#history{min-width:0}
 [hidden]{display:none!important}body{max-width:820px}header{min-height:188px;display:flex;flex-direction:column;justify-content:end;background-size:cover;background-position:center 58%;padding:22px}header:after{display:none}header small{color:white}header h1{font-size:clamp(28px,6vw,42px);line-height:1.04}header.compact{min-height:0;padding:16px}header.compact h1{font-size:26px}#back{text-align:left;background:none;border:0;width:auto;padding-left:4px}#home{margin-top:14px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cards button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:none;box-shadow:0 4px 16px #0f48510a;padding:17px;border-radius:18px;line-height:1.2}.cards span{font-size:14px;font-weight:400;margin-top:6px;line-height:1.35}.cards b{font-size:18px}.cards svg{width:26px;height:26px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;margin-bottom:12px}.cards #add{background:#006b66;color:white}.cards #guideBtn{background:#fff1df;color:#743f1e}.cards #backupBtn{background:#d9eeef}#guide section,#backup,#recent{padding:18px;background:white;border-radius:18px;margin:12px 0}#guide figure{margin:12px 0}#guide img,#family{width:100%;height:auto;border-radius:14px}#guide li{margin-bottom:10px}#guide ol,#guide ul{padding-left:22px}#guide dt{font-weight:bold}#guide dd{margin-left:0}#guide a{color:#00615e;overflow-wrap:anywhere}#guide .guide-nav a{background:#fff;border-radius:10px;padding:10px;text-decoration:none}#guide h1{font-size:25px}h2{font-size:21px;margin:0 0 10px}#backup button{margin:8px 0}#recent{border-left:4px solid #009787}#recent small{color:#00625b}#recent p{overflow-wrap:anywhere}#guide figcaption{font-size:14px}#status:empty{display:none}@media(max-width:420px){body{padding:8px}.cards{gap:8px}.cards button{padding:13px}.cards b{font-size:16px}.cards span{font-size:13px}header{min-height:155px}}
-#download{display:block;background:#006b66;text-align:center;padding:13px;border-radius:12px;color:white;font-weight:650;text-decoration:none;margin:12px 0}</style>
+#download{display:block;background:#006b66;text-align:center;padding:13px;border-radius:12px;color:white;font-weight:650;text-decoration:none;margin:12px 0}.manage{display:block;color:#833632;background:#fff8f5;text-decoration:none;padding:11px 12px;border:1px solid #e8c8bf;border-radius:12px;margin:10px 0;font-size:15px;font-weight:600;text-align:center}.danger{color:#982a22;background:#fff6f3;border:1px solid #edc3bb;margin-top:8px}dialog{border:none;padding:20px;max-width:min(440px,94vw);max-height:92dvh;border-radius:18px;color:#113e43}dialog::backdrop{background:#00262b99}#preview{white-space:pre-line;overflow-wrap:anywhere;max-height:24vh;overflow:auto;background:#edf6f5;padding:12px;border-radius:12px}#fail{color:#8e2016}dialog input{font-size:16px}#allow{background:#a1332b;color:white}</style>
 <header id="banner"><small>CASTANET · PISCINE EN FAMILLE</small><h1 id="heading">Le carnet de papa</h1><div id="count">Ouvrir depuis la page privée Grist</div></header>
 <button id="back" hidden>‹ Accueil</button>
 <section id="home"><div class="cards">
@@ -12,7 +12,7 @@ details{background:white;border-radius:14px;padding:12px;margin:9px 0}summary{cu
 <button id="read"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 3 6M3 5v7h6M12 7v5l4 2"/></svg><b>Historique</b><span>Rechercher une fiche</span></button>
 <button id="guideBtn"><svg viewBox="0 0 24 24"><path d="M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14"/></svg><b>Guide illustré</b><span>Prendre le relais</span></button>
 <button id="backupBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><b>Sauvegarde</b><span>Mail ou iCloud Drive</span></button>
-</div><div id="recent" hidden><small>DERNIÈRE FICHE DATÉE</small><h3 id="last"></h3><p id="detail"></p></div><img id="family" hidden alt="Souvenir à la piscine familiale"></section>
+</div><button id="manage" class="manage">Gérer les suppressions</button><div id="recent" hidden><small>DERNIÈRE FICHE DATÉE</small><h3 id="last"></h3><p id="detail"></p></div><img id="family" hidden alt="Souvenir à la piscine familiale"></section>
 <section id="guide" hidden><div id="manual">Chargement du guide…</div><button id="leave">Retour à l’accueil</button></section>
 <section id="backup" hidden><h2>Sauvegarder les entretiens</h2><p id="backupInfo" role="status">Préparation du fichier…</p>
 <button id="share" class="active" disabled>Partager le fichier</button><a id="download" hidden>Télécharger le CSV</a>
@@ -24,7 +24,7 @@ details{background:white;border-radius:14px;padding:12px;margin:9px 0}summary{cu
 <label><input type="checkbox" id="review">Fiches à vérifier uniquement</label>
 <label><input type="checkbox" id="partial">Dates incomplètes uniquement</label>
 <select id="order" aria-label="Tri"><option value="">Plus récentes en premier</option><option value="asc">Plus anciennes en premier</option></select></details>
-<button id="clear" hidden>Réinitialiser les filtres</button><p id="empty" hidden></p><div id="rows"></div></section>
+<button id="clear" hidden>Réinitialiser les filtres</button><button id="toggle" class="manage">Gérer les suppressions</button><p id="adminNote" hidden>Connecte-toi au compte Grist propriétaire dans ce navigateur. Sélectionne ensuite la fiche à supprimer. Le mot de passe de suppression est distinct de celui de Grist.</p><p id="empty" hidden></p><div id="rows"></div></section>
 <form hidden id="edit">
 <div class="pair"><label>Date<input type="date" id="day" required></label><label>Prénom<input id="who" required maxlength="45" pattern=".*\S.*"></label></div>
 <label>Intervention<select id="type"><option>Entretien courant</option><option>Chlore choc</option><option>Chlore lent</option><option>pH +</option><option>pH −</option><option>Autre produit</option></select></label>
@@ -33,6 +33,7 @@ details{background:white;border-radius:14px;padding:12px;margin:9px 0}summary{cu
 <div class="pair"><label>pH<input id="ph" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?"></label><label>Chlore et unité<input id="cl" maxlength="40"></label></div>
 <label>Notes et suite à donner<textarea id="notes" rows="3" maxlength="1200"></textarea></label>
 <button id="save">Enregistrer dans le carnet</button><p id="error" role="alert"></p></form>
+<dialog id="guard" aria-labelledby="guardTitle"><h2 id="guardTitle">Supprimer cette fiche ?</h2><p id="preview"></p><p id="explain"></p><label id="pwlabel" hidden>Mot de passe de suppression<input id="pw" autocomplete="off" type="password" maxlength="160"></label><label id="twice" hidden>Confirmer le nouveau mot de passe<input id="pw2" autocomplete="new-password" type="password" maxlength="160"></label><p role="alert" id="fail"></p><div class="pair"><button id="cancel">Annuler</button><button id="allow" disabled>Supprimer</button></div><a id="signin" target="_blank" rel="noopener" href="https://docs.getgrist.com/">Se connecter à Grist ↗</a></dialog>
 <script>
 const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),say=s=>$('status').textContent=s;
 let data=[],busy=false;
@@ -53,6 +54,70 @@ const controls=Array.from(document.querySelectorAll('#history input,#history sel
 function clearAll(){for(const c of controls)if(c.type==='checkbox')c.checked=false;else c.value='';draw()}
 $('clear').onclick=clearAll;
 controls.forEach(c=>c.oninput=c.onchange=draw);
+
+let managing=false,chosenRow=null,config=null,pending=false,session=0;
+function manage(on){
+ managing=on;$('adminNote').hidden=!on;$('toggle').textContent=on?'Quitter le mode suppression':'Gérer les suppressions';draw()
+}
+$('manage').onclick=()=>{show('history');manage(true)};
+$('toggle').onclick=()=>manage(!managing);
+const accessKey='SuppressionV1';
+async function settings(){
+ const t=await grist.docApi.fetchTable('GuidePiscine');
+ const ids=t.A.flatMap((x,i)=>x===accessKey?[i]:[]);
+ if(!ids.length)return null;
+ if(ids.length!==1)throw Error();
+ const cfg=JSON.parse(t.B[ids[0]]);
+ if(!cfg.salt||!cfg.check)throw Error();
+ return cfg
+}
+async function digest(pw,salt){
+ const enc=new TextEncoder();
+ const key=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+ const bytes=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:600000,hash:'SHA-256'},key,256);
+ return btoa(String.fromCharCode(...new Uint8Array(bytes)))
+}
+function clearPW(){$('pw').value=$('pw2').value=''}
+$('guard').onclose=()=>{session++;clearPW();chosenRow=null;config=null};
+$('guard').oncancel=e=>{if(pending)e.preventDefault()};
+$('cancel').onclick=()=>$('guard').close();
+async function requestDelete(r,date){
+ const token=++session;chosenRow=r;clearPW();
+ $('preview').textContent=[date,r.Prenom,r.Intervention,r.Produit,r.Quantite,r.Notes,r.Reference,'Fiche n° '+r.id].filter(Boolean).join('\n');
+ $('guardTitle').textContent='Suppression protégée';$('fail').textContent='';$('explain').textContent='Vérification…';
+ $('pwlabel').hidden=$('twice').hidden=$('allow').disabled=true;$('guard').showModal();
+ try{
+ const current=await settings();if(token!==session)return;config=current;
+ $('guardTitle').textContent=config?'Supprimer cette fiche ?':'Créer le mot de passe';
+ $('explain').textContent=config?'La fiche sera retirée du carnet pour toute la famille.':'Première utilisation par le propriétaire. Choisis au moins 14 caractères uniques, par exemple plusieurs mots aléatoires. Le carnet public conserve une empreinte de vérification. N’utilise aucun mot de passe existant. Cette étape ne supprime rien.';
+ $('pwlabel').hidden=false;$('twice').hidden=!!config;
+ $('allow').textContent=config?'Supprimer':'Créer';$('allow').disabled=false;
+ }catch{$('explain').textContent='Vérification impossible. Ferme cette fenêtre et recharge le carnet.'}
+}
+$('allow').onclick=async()=>{
+ if(pending||!chosenRow)return;
+ const r=chosenRow,pw=$('pw').value;
+ pending=true;$('cancel').disabled=$('allow').disabled=true;$('fail').textContent='';
+ try{
+ if(!pw){$('fail').textContent='Saisis le mot de passe.';return}
+ if(!config&&(pw.trim().length<14||pw!==$('pw2').value)){$('fail').textContent='Utilise au moins 14 caractères et deux saisies identiques.';return}
+ const salt=config?.salt||crypto.randomUUID(),check=await digest(pw,salt);
+ if(config&&check!==config.check){$('fail').textContent='Mot de passe incorrect. Aucune suppression.';clearPW();return}
+ if(JSON.stringify(await settings())!==JSON.stringify(config))throw Error();
+ if(!config){
+ await grist.docApi.applyUserActions([['AddRecord','GuidePiscine',null,{A:accessKey,B:JSON.stringify({salt,check})}]]);
+ if((await settings())?.check!==check)throw Error();
+ $('guard').close();say('Mot de passe créé. Aucune suppression. Sélectionne à nouveau la fiche pour la supprimer.');window.scrollTo(0,0);return
+ }
+ const t=await grist.docApi.fetchTable('Piscine_Castanet'),i=t.id.indexOf(r.id);
+ if(i<0||!Object.keys(cols).every(k=>k==='Date'?iso(t[k][i])===iso(r[k]):String(t[k][i]??'')===String(r[k]??''))){
+ $('fail').textContent='Cette fiche a changé ou a disparu. Recharge le carnet.';return}
+ await grist.docApi.applyUserActions([['RemoveRecord','Piscine_Castanet',r.id]]);
+ if((await grist.docApi.fetchTable('Piscine_Castanet')).id.includes(r.id))throw Error();
+ $('guard').close();manage(false);say('Fiche n° '+r.id+' supprimée.');window.scrollTo(0,0)
+ }catch{clearPW();$('fail').textContent='Action non confirmée. Vérifie ta connexion au compte Grist propriétaire et actualise l’historique.'}
+ finally{pending=false;$('cancel').disabled=$('allow').disabled=false}
+};
 function draw(){
  const active=c=>c.type==='checkbox'?c.checked:!!c.value;
  const extra=controls.filter(c=>$('more').contains(c)&&active(c)).length;
@@ -72,6 +137,7 @@ function draw(){
  const hay=fold(fields.map(x=>x[1]).join(' ')+' '+iso(r.Date));
  if(!fold(v('q')).split(/\s+/).every(t=>hay.includes(t)))continue;
  const box=document.createElement('article');for(const [tag,val] of fields)if(val){const child=document.createElement(tag);child.textContent=val;box.append(child)}
+ if(managing){const del=document.createElement('button');del.className='danger';del.textContent='Supprimer cette fiche';del.onclick=()=>requestDelete(r,date);box.append(del)}
  $('rows').append(box);n++}
  $('empty').hidden=!!n;$('empty').textContent=v('from')&&v('until')&&v('from')>v('until')?'La date de début dépasse la date de fin.':'Aucune fiche pour ces critères.';
  $('count').textContent=!$('history').hidden?n+' / '+data.length+' fiches':data.length+' fiches dans le carnet';
@@ -81,7 +147,7 @@ function draw(){
 }
 $('q').oninput=$('scope').onchange=draw;
 
-function show(id){
+function show(id){if(id!=='history')manage(false);
  for(const k of ['home','history','edit','guide','backup'])$(k).hidden=k!==id;
  $('heading').textContent={home:'Le carnet de papa',history:'Historique',guide:'Guide illustré',edit:'Nouvel entretien',backup:'Sauvegarde'}[id];
  $('banner').classList.toggle('compact',id!=='home');$('back').hidden=id==='home';say('');draw();window.scrollTo(0,0);
