@@ -1,1 +1,158 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Piscine • Carnet familial</title><style>body{background:#e8f5f1;color:#0c4449;font:17px/1.5 system-ui;margin:12vh auto;max-width:440px;padding:24px}main{background:white;border-radius:22px;padding:28px}h1{font:34px Georgia;margin-top:8px}a{display:block;background:#006966;color:white;padding:14px;text-decoration:none;text-align:center;border-radius:12px}</style><main><small>PISCINE EN FAMILLE</small><h1>Le carnet de papa</h1><p id="help">Dans ton espace Grist, ouvre Piscine_Castanet puis « Le carnet de papa ». Utilise le compte invité par la famille.</p><a id="open" href="https://docs.getgrist.com/">Ouvrir Grist</a></main><script>const id=location.hash.slice(1);if(/^[a-zA-Z0-9]{12,32}$/.test(id)){const a=document.getElementById('open');a.href='https://docs.getgrist.com/'+id+'/PiscineCastanet/p/2';a.textContent='Ouvrir le carnet';document.getElementById('help').textContent='Ouverture du carnet familial…';location.replace(a.href)}</script></html>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carnet de piscine</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Piscine"><meta name="theme-color" content="#eff7f5"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:12px;max-width:740px;background:#eff7f5;font:16px/1.45 system-ui;color:#113e43}header{background:linear-gradient(115deg,#043d49,#007f82);color:white;padding:19px;border-radius:20px;position:relative;overflow:hidden}header:after{content:"";position:absolute;right:-30px;bottom:-52px;width:180px;height:90px;border-radius:50%;background:#75efcf55;box-shadow:-60px 10px #53dfe766}h1{font:30px Georgia;margin:5px 0}small{font-size:13px;font-weight:600}header small{letter-spacing:2px;color:#b1f8e6}nav,.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}input,select,textarea,button{font:inherit;width:100%;min-width:0;padding:11px;border:1px solid #bbd5d3;border-radius:12px;background:white;color:inherit}button{font-weight:650;cursor:pointer}button.active,form button{background:#006b66;color:white}button:disabled{opacity:.55}label{display:block;min-width:0;font-size:14px;font-weight:600;margin:6px 0}label input,label select,textarea{display:block;font:16px system-ui;margin-top:4px}form,article{background:white;border-radius:16px;margin:10px 0;padding:15px;overflow-wrap:anywhere}article{border-left:4px solid #30ac98}article small{color:#08685f}h3,p{margin:5px 0}input[type=checkbox]{display:inline;width:20px;height:20px;vertical-align:middle;accent-color:#007970;margin-right:9px}#checks label{padding:5px 0}#status{font-weight:650;color:#075b54}#hint{font-size:14px;color:#85500f}input[type=date]{appearance:none;min-height:44px}
+details{background:white;border-radius:14px;padding:12px;margin:9px 0}summary{cursor:pointer;color:#006b66;font-weight:bold}select{font-size:16px}#clear{font-size:14px;padding:7px}#empty{text-align:center;padding:20px}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}#scope{margin-top:8px}article small{display:block}#history{min-width:0}
+[hidden]{display:none!important}body{max-width:820px}header{min-height:188px;display:flex;flex-direction:column;justify-content:end;background-size:cover;background-position:center 58%;padding:22px}header:after{display:none}header small{color:white}header h1{font-size:clamp(28px,6vw,42px);line-height:1.04}header.compact{min-height:0;padding:16px}header.compact h1{font-size:26px}#back{text-align:left;background:none;border:0;width:auto;padding-left:4px}#home{margin-top:14px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cards button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:none;box-shadow:0 4px 16px #0f48510a;padding:17px;border-radius:18px;line-height:1.2}.cards span{font-size:14px;font-weight:400;margin-top:6px;line-height:1.35}.cards b{font-size:18px}.cards svg{width:26px;height:26px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;margin-bottom:12px}.cards #add{background:#006b66;color:white}.cards #guideBtn{background:#fff1df;color:#743f1e}.cards #backupBtn{background:#d9eeef}#guide section,#backup,#recent{padding:18px;background:white;border-radius:18px;margin:12px 0}#guide figure{margin:12px 0}#guide img,#family{width:100%;height:auto;border-radius:14px}#guide li{margin-bottom:10px}#guide ol,#guide ul{padding-left:22px}#guide dt{font-weight:bold}#guide dd{margin-left:0}#guide a{color:#00615e;overflow-wrap:anywhere}#guide .guide-nav a{background:#fff;border-radius:10px;padding:10px;text-decoration:none}#guide h1{font-size:25px}h2{font-size:21px;margin:0 0 10px}#backup button{margin:8px 0}#recent{border-left:4px solid #009787}#recent small{color:#00625b}#recent p{overflow-wrap:anywhere}#guide figcaption{font-size:14px}#status:empty{display:none}@media(max-width:420px){body{padding:8px}.cards{gap:8px}.cards button{padding:13px}.cards b{font-size:16px}.cards span{font-size:13px}header{min-height:155px}}
+#download{display:block;background:#006b66;text-align:center;padding:13px;border-radius:12px;color:white;font-weight:650;text-decoration:none;margin:12px 0}body{padding: max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));min-height:100dvh}#backup,#home,#history,#guide{animation:appear .18s ease-out}@keyframes appear{from{opacity:.55}to{opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}#sync{display:block;color:#126465;font-size:14px;background:none;border:0;margin:6px auto;width:auto}#author{display:block;padding:14px;color:white;background:#006b66;border-radius:12px;text-align:center;text-decoration:none}
+</style>
+<header id="banner"><small>CASTANET · PISCINE EN FAMILLE</small><h1 id="heading">Le carnet de papa</h1><div id="count">Chargement du carnet…</div></header>
+<button id="back" hidden>‹ Accueil</button>
+<section id="home"><div class="cards">
+<button id="add" disabled><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 7v10M7 12h10"/></svg><b>Nouvel entretien</b><span>Formulaire · accès en écriture</span></button>
+<button id="read"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 3 6M3 5v7h6M12 7v5l4 2"/></svg><b>Historique</b><span>Rechercher une fiche</span></button>
+<button id="guideBtn"><svg viewBox="0 0 24 24"><path d="M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14"/></svg><b>Guide illustré</b><span>Prendre le relais</span></button>
+<button id="backupBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><b>Sauvegarde</b><span>Mail ou iCloud Drive</span></button>
+</div><div id="recent" hidden><small>DERNIÈRE FICHE DATÉE</small><h3 id="last"></h3><p id="detail"></p></div><button id="sync">↻ Actualiser le carnet</button><img id="family" hidden alt="Souvenir à la piscine familiale"></section>
+<section id="guide" hidden><div id="manual">Chargement du guide…</div><button id="leave">Retour à l’accueil</button></section>
+<section id="backup" hidden><h2>Sauvegarder les entretiens</h2><p id="backupInfo" role="status">Préparation du fichier…</p>
+<button id="share" class="active" disabled>Partager le fichier</button><a id="download" hidden>Télécharger le CSV</a>
+<p>Sur iPhone, choisis <b>Mail</b> pour envoyer la pièce jointe ou <b>Enregistrer dans Fichiers</b> puis <b>iCloud Drive → bricolagepiscine</b>. Crée le dossier au besoin.</p><p>Si le partage est indisponible, télécharge le fichier puis partage-le depuis Fichiers.</p><small>Le CSV contient les entretiens et leurs notes, y compris les archives. Le guide et les photos restent dans Grist. Conserve ce fichier en famille.</small><button id="again">Actualiser la sauvegarde</button></section>
+<p id="status" role="status"></p>
+<section id="history" hidden><input id="q" type="search" placeholder="Rechercher une date, un produit, un prénom…" aria-label="Recherche"><div class="pair"><select id="year" aria-label="Année"></select><select id="prod" aria-label="Produit"></select></div>
+<details id="more"><summary>Plus de filtres</summary><select id="scope" aria-label="Origine"><option value="">Toutes les fiches</option><option>Famille</option><option>Archives</option></select><div class="pair"><select id="cat" aria-label="Catégorie"></select><select id="person" aria-label="Prénom"></select></div>
+<div class="pair"><label>Du<input id="from" type="date"></label><label>Au<input id="until" type="date"></label></div>
+<label><input type="checkbox" id="review">Fiches à vérifier uniquement</label>
+<label><input type="checkbox" id="partial">Dates incomplètes uniquement</label>
+<select id="order" aria-label="Tri"><option value="">Plus récentes en premier</option><option value="asc">Plus anciennes en premier</option></select></details>
+<button id="clear" hidden>Réinitialiser les filtres</button><p id="empty" hidden></p><div id="rows"></div></section>
+<section id="edit" hidden><article><h2>Remplir le formulaire</h2><p>Ouvre le carnet avec ton compte autorisé, puis touche « Nouvel entretien » pour enregistrer ta visite.</p><a id="author">Ouvrir le carnet en écriture ↗</a></article></section>
+<script>
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),say=s=>$('status').textContent=s;
+let data=[],busy=false;
+const iso=d=>d instanceof Date?d.toISOString().slice(0,10):typeof d==='number'?new Date(d*1000).toISOString().slice(0,10):String(d||'').slice(0,10);
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+const yearOf=r=>iso(r.Date).slice(0,4)||((String(r.Date_manuscrite).match(/\b(?:19|20)\d\d\b/g)||[]).length===1?String(r.Date_manuscrite).match(/\b(?:19|20)\d\d\b/)[0]:'Année incertaine');
+const prodOf=r=>String(r.Produit||'Sans produit indiqué').replace(/^ph\s*([+−-])$/i,(_,sign)=>'pH'+(sign==='-'?'−':sign));
+const lists={year:['Toutes les années',yearOf],prod:['Tous les produits',prodOf],cat:['Toutes les catégories',r=>r.Categorie],person:['Tous les prénoms',r=>r.Prenom]};
+function choices(){
+ for(const [id,[label,get]] of Object.entries(lists)){
+ const sel=$(id),current=sel.value,values=[...new Set(data.map(get).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+ if(id==='year')values.sort((a,b)=>(Number(b)||0)-(Number(a)||0));
+ sel.replaceChildren(new Option(label,''),...values.map(x=>new Option(x,x)));
+ sel.value=values.includes(current)?current:''
+ }}
+const controls=Array.from(document.querySelectorAll('#history input,#history select'));
+function clearAll(){for(const c of controls)if(c.type==='checkbox')c.checked=false;else c.value='';draw()}
+$('clear').onclick=clearAll;
+controls.forEach(c=>c.oninput=c.onchange=draw);
+function draw(){
+ const active=c=>c.type==='checkbox'?c.checked:!!c.value;
+ const extra=controls.filter(c=>$('more').contains(c)&&active(c)).length;
+ $('more').querySelector('summary').textContent='Plus de filtres'+(extra?' ('+extra+')':'');
+ $('clear').hidden=!controls.some(active);
+
+ $('rows').replaceChildren();let n=0;
+ for(const r of (v('order')?[...data].reverse():data)){
+ const key=iso(r.Date);
+ if(Object.entries(lists).some(([id,[,get]])=>v(id)&&v(id)!==get(r)))continue;
+ if($('review').checked&&String(r.A_verifier).toLowerCase()!=='true')continue;
+ if($('partial').checked&&key)continue;
+ if(v('from')&&(!key||key<v('from'))||v('until')&&(!key||key>v('until')))continue;
+ if(v('scope')&&r.Origine!==v('scope'))continue;
+ const date=iso(r.Date).split('-').reverse().join('/')||r.Date_manuscrite||'Date incertaine';
+ const fields=[['small',[date,r.Prenom,r.Origine].filter(Boolean).join(' · ')],['h3',r.Intervention],['b',[r.Produit,r.Quantite].filter(Boolean).join(' • ')],['p',[r.pH!=null&&'pH '+r.pH,r.Chlore&&'Chlore '+r.Chlore].filter(Boolean).join(' · ')],['p',r.Notes],['small',[r.Reference,String(r.A_verifier).toLowerCase()==='true'&&'Lecture à vérifier'].filter(Boolean).join(' · ')]];
+ const hay=fold(fields.map(x=>x[1]).join(' ')+' '+iso(r.Date));
+ if(!fold(v('q')).split(/\s+/).every(t=>hay.includes(t)))continue;
+ const box=document.createElement('article');for(const [tag,val] of fields)if(val){const child=document.createElement(tag);child.textContent=val;box.append(child)}
+ $('rows').append(box);n++}
+ $('empty').hidden=!!n;$('empty').textContent=v('from')&&v('until')&&v('from')>v('until')?'La date de début dépasse la date de fin.':'Aucune fiche pour ces critères.';
+ $('count').textContent=!$('history').hidden?n+' / '+data.length+' fiches':data.length+' fiches dans le carnet';
+ const r=data.find(x=>iso(x.Date));$('recent').hidden=!r;
+ if(r){$('last').textContent=[iso(r.Date).split('-').reverse().join('/'),r.Intervention].filter(Boolean).join(' · ');$('detail').textContent=[r.Prenom,r.Produit,r.Quantite,r.Notes].filter(Boolean).join(' · ')}
+
+}
+$('q').oninput=$('scope').onchange=draw;
+
+function show(id){
+ for(const k of ['home','history','edit','guide','backup'])$(k).hidden=k!==id;
+ $('heading').textContent={home:'Le carnet de papa',history:'Historique',guide:'Guide illustré',edit:'Nouvel entretien',backup:'Sauvegarde'}[id];
+ $('banner').classList.toggle('compact',id!=='home');$('back').hidden=id==='home';say('');draw();window.scrollTo(0,0);
+ if(id==='backup')prepare()
+}
+function page(edit){show(edit?'edit':'history')}
+$('back').onclick=$('leave').onclick=()=>show('home');
+$('read').onclick=()=>page(false);$('add').onclick=()=>page(true);
+$('guideBtn').onclick=()=>show('guide');$('backupBtn').onclick=()=>show('backup');
+async function loadGuide(){
+ try{
+ const parts=await fetchTable('GuidePiscine');
+ const code=parts.A.map((name,i)=>[name,parts.B[i]]).filter(([a])=>/^Bloc\d+$/.test(a)).sort(([a],[b])=>a.localeCompare(b)).map(x=>x[1].slice(3)).join('');
+ const pack=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(code),c=>c.charCodeAt(0))));
+ const photo=key=>'data:image/'+(key.endsWith('.jpg')?'jpeg':'webp')+';base64,'+pack.images[key];
+ const doc=new DOMParser().parseFromString(pack.guide,'text/html');
+ const permitted='main section div h1 h2 h3 ol ul li figure figcaption nav p a dt dd dl strong img'.split(' ');
+ for(const node of doc.body.querySelectorAll('*')){
+ if(!permitted.includes(node.localName)){node.remove();continue}
+ for(const a of [...node.attributes])if(!['alt','class','id','data-photo','aria-label','href'].includes(a.name)||a.name==='href'&&!/^(#\w+$|https:\/\/|tel:\+)/.test(a.value))node.removeAttribute(a.name);
+ if(node.localName==='img')node.src=photo(node.dataset.photo);
+ if(node.localName==='a'&&node.getAttribute('href')?.startsWith('https:')){node.target='_blank';node.rel='noreferrer noopener'}
+ }
+ $('manual').replaceChildren(...doc.body.childNodes);
+ $('manual').querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.hash.slice(1))?.scrollIntoView()});
+ $('banner').style.backgroundImage='linear-gradient(0deg,#002f3bf5,transparent 95%),url('+photo('/images/piscine-fleurie.webp')+')';
+ $('family').src=photo('/images/famille.webp');$('family').hidden=false
+ }catch{$('manual').textContent='Guide indisponible. Recharge la page dans Grist.'}
+}
+let file=null,generation=0;
+const cols={Date:'Date',Intervention:'Intervention',Produit:'Produit',Quantite:'Quantité',Prenom:'Prénom',Notes:'Notes',pH:'pH',Chlore:'Chlore',Categorie:'Catégorie',Date_manuscrite:'Date manuscrite',Reference:'Référence',A_verifier:'À vérifier',Origine:'Origine',Identifiant:'Identifiant'};
+function makeFile(t){
+ const keys=Object.keys(cols);
+ if(!t.id.length||keys.some(k=>!t[k]||t[k].length!==t.id.length))throw Error();
+ const cell=x=>{let s=String(x??'');if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const lines=[Object.values(cols),...t.id.map((_,i)=>keys.map(k=>k==='Date'&&typeof t.Date[i]==='number'?iso(t.Date[i]*1000?new Date(t.Date[i]*1000):''):t[k][i]))];
+ return new File(['\ufeff',lines.map(l=>l.map(cell).join(',')).join('\r\n')+'\r\n'],'Piscine_'+new Date().toISOString().slice(0,19).replace(/:/g,'-')+'Z.csv',{type:'text/csv'})
+}
+async function prepare(){
+ const seq=++generation;file=null;if($('download').href)URL.revokeObjectURL($('download').href);$('download').hidden=$('share').disabled=true;
+ $('backupInfo').textContent='Lecture des fiches dans Grist…';
+ try{
+ const t=await fetchTable('Piscine_Castanet');if(seq!==generation)return;
+ file=makeFile(t);$('download').href=URL.createObjectURL(file);$('download').download=file.name;$('download').hidden=false;
+ const shareable=!!navigator.canShare?.({files:[file]});$('share').hidden=!shareable;$('share').disabled=!shareable;
+ $('backupInfo').textContent=t.id.length+' fiches dans un seul fichier compatible avec Numbers, sans tenir compte des filtres.'
+ }catch{$('backupInfo').textContent='Impossible de préparer la sauvegarde complète. Vérifie la connexion puis réessaie.'}
+}
+$('again').onclick=prepare;
+$('share').onclick=async()=>{if(!file)return;try{await navigator.share({files:[file],title:'Carnet de piscine'})}catch(e){if(e.name!=='AbortError')$('backupInfo').textContent='Partage indisponible. Utilise le téléchargement puis ouvre Fichiers.'}};
+
+const docId=location.hash.slice(1);
+const valid=/^[a-zA-Z0-9]{12,32}$/.test(docId);
+const editURL='https://docs.getgrist.com/'+encodeURIComponent(docId)+'/PiscineCastanet/p/2?style=singlePage';
+async function fetchTable(table){
+ if(!valid)throw Error();
+ const res=await fetch('https://docs.getgrist.com/api/docs/'+docId+'/tables/'+table+'/data',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(18000)});
+ if(!res.ok)throw Error();
+ const t=await res.json();if(!Array.isArray(t.id))throw Error();return t
+}
+let reading=false,ready=false;
+async function sync(){
+ if(reading)return;
+ reading=true;$('sync').disabled=true;$('sync').textContent='Actualisation…';
+ try{
+ const t=await fetchTable('Piscine_Castanet');
+ data=t.id.map((_,i)=>Object.fromEntries(Object.keys(t).map(k=>[k,t[k][i]]))).sort((a,b)=>iso(b.Date).localeCompare(iso(a.Date))||b.id-a.id);
+ choices();draw();$('add').disabled=false;$('author').href=editURL;
+ say('');if(!ready||$('family').hidden)loadGuide();ready=true;
+ }catch{
+ if(!ready&&valid){
+ const frame=document.createElement('iframe');frame.src=editURL;frame.title='Carnet de piscine';frame.style='position:fixed;inset:0;width:100%;height:100dvh;border:0;background:#eff7f5';document.body.replaceChildren(frame)
+ }else say(valid?'Connexion interrompue. Dernières fiches chargées conservées à l’écran.':'Utilise le lien complet reçu de la famille.')
+ }finally{reading=false;if($('sync')){$('sync').disabled=false;$('sync').textContent='↻ Actualiser le carnet'}}
+}
+$('sync').onclick=sync;
+window.addEventListener('pageshow',e=>{if(e.persisted&&$('sync'))sync()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready)sync()});
+if(valid)sync();else{document.body.innerHTML='<header><small>CASTANET</small><h1>Le carnet de papa</h1><p>Ouvre le lien complet transmis par la famille pour accéder au carnet.</p></header>'}
+</script></html>
