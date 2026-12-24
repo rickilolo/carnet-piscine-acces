@@ -134,19 +134,44 @@ async function prepare(){
 $('again').onclick=prepare;
 $('share').onclick=async()=>{if(!file)return;try{await navigator.share({files:[file],title:'Carnet de piscine'})}catch(e){if(e.name!=='AbortError')$('backupInfo').textContent='Partage indisponible. Utilise le téléchargement puis ouvre Fichiers.'}};
 
-for(const label of ['Niveau contrôlé','Eau analysée','Paniers vidés','Bassin nettoyé','Filtre lavé ou rincé','Pompe vérifiée','Eau ajoutée','Mise en service','Hivernage']){
- const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=label;l.append(c,label);$('checks').append(l)}
+const waterActions=new Map([
+ ['Eau ajoutée','Hauteur ajoutée'],
+ ['Vidange partielle après pluie','Hauteur retirée']
+]);
+for(const label of ['Niveau contrôlé','Eau analysée','Paniers vidés','Bassin nettoyé','Filtre lavé ou rincé','Pompe vérifiée',...waterActions.keys(),'Mise en service','Hivernage']){
+ const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=label;l.append(c,label);$('checks').append(l)
+ if(!waterActions.has(label))continue;
+ const row=document.createElement('label'),cm=document.createElement('input');
+ row.style.marginLeft='29px';
+ row.append(waterActions.get(label)+' (cm, facultatif)',cm);
+ cm.type='text';cm.inputMode='decimal';cm.placeholder='Ex. 2,5';
+ cm.maxLength=12;
+ cm.oninput=()=>{
+   const value=cm.value.trim();
+   cm.setCustomValidity(!value||(/^\d+(?:[.,]\d+)?$/.test(value)&&Number(value.replace(',','.'))>0)
+     ?'':'Indique une hauteur positive en cm, par exemple 2,5, ou laisse ce champ vide.');
+ };
+ c.onchange=()=>{
+   row.hidden=cm.disabled=!c.checked;
+   if(!c.checked){cm.value='';cm.setCustomValidity('')}
+ };
+ c.onchange();l.after(row);
+}
 function preset(){
  const i=$('type').selectedIndex;
  $('treat').hidden=!i;for(const k of ['product','dose','ok'])$(k).required=!!i;
  $('product').value=i&&i<5?v('type'):'';$('dose').value=['','45 pastilles de 20 g','1 galet de 200 g','1 kg','',''][i];$('ok').checked=false;
 }
 $('type').onchange=preset;$('product').oninput=()=>{$('dose').value='';$('ok').checked=false};$('dose').oninput=()=>$('ok').checked=false;
-function reset(){const d=new Date();$('edit').reset();$('day').value=new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);preset()}
+function reset(){const d=new Date();$('edit').reset();for(const box of document.querySelectorAll('#checks input[type=checkbox]'))box.onchange?.();$('day').value=new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);preset()}
 reset();
 $('edit').onsubmit=async e=>{
  e.preventDefault();if(busy)return;
- const gestures=Array.from(document.querySelectorAll('#checks input:checked'),x=>x.value);
+ const gestures=Array.from(document.querySelectorAll('#checks input:checked'),box=>{
+   if(!waterActions.has(box.value))return box.value;
+   const height=box.parentElement.nextElementSibling.querySelector('input').value.trim().replace('.',',');
+   return height?box.value+' ('+height+' cm)':box.value;
+ });
  $('error').textContent='';
  if(!gestures.length&&!['ph','cl','product','notes'].some(v)){$('error').textContent='Coche un geste ou indique une mesure ou une note.';return}
  const fields={Date:Date.parse(v('day'))/1000,Intervention:v('type'),Produit:v('product'),Quantite:v('dose'),Prenom:v('who'),Notes:[gestures.join(', '),v('notes')].filter(Boolean).join(' — '),pH:v('ph')?Number(v('ph').replace(',','.')):null,Chlore:v('cl'),Categorie:v('product')?'Traitement':'Entretien'};
